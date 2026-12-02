@@ -48,7 +48,7 @@ mirror() {
 
 # ── Up to date with GitHub first ─────────────────────────────
 hdr "Pulling latest from GitHub"
-git pull --rebase --autostash -q || die "git pull failed — fix that first (git status)"
+git pull --rebase --autostash -q || { git rebase --abort 2>/dev/null; die "git pull hit a conflict — nothing changed. Run 'git status' to see why."; }
 git submodule update --init -q || warn "submodule init had problems"
 ok "Up to date"
 
@@ -117,18 +117,34 @@ fi
 
 # ── kitty + nvim live in their own repos ─────────────────────
 hdr "kitty + nvim"
+# pull --rebase then push; on any conflict, abort so the folder is left exactly as it was
+safe_push() {  # $1 = repo dir, $2 = branch
+  local d="$1" b="$2"
+  if git -C "$d" ls-remote --exit-code --heads origin "$b" &>/dev/null; then
+    if ! git -C "$d" pull --rebase -q origin "$b"; then
+      git -C "$d" rebase --abort 2>/dev/null
+      warn "$d has changes on GitHub ($b) that conflict with this PC's — left untouched, nothing pushed"
+      return 1
+    fi
+  fi
+  git -C "$d" push -q origin "HEAD:refs/heads/$b" || { warn "$d: push failed"; return 1; }
+}
+
 sub_push() {  # $1 = submodule path in this repo, $2 = live config dir
   local sub="$1" live="$2" br
   [[ -d "$sub/.git" || -f "$sub/.git" ]] || { warn "$sub not initialised"; return; }
-  br="$(git -C "$sub" remote show origin 2>/dev/null | sed -n 's/.*HEAD branch: //p')"; br="${br:-master}"
+  # branch comes from .gitmodules (nvim uses its own "inspiron" branch so it never
+  # collides with the ThinkPad config on master)
+  br="$(git config -f .gitmodules "submodule.$sub.branch" || true)"
+  [[ -z "$br" ]] && br="$(git -C "$sub" remote show origin 2>/dev/null | sed -n 's/.*HEAD branch: //p')"
+  br="${br:-master}"
   if [[ -d "$live/.git" ]] && ! in_repo "$live"; then
     # live dir is its own clone (old setup) — commit + push there, then point the submodule at it
     if [[ -n "$(git -C "$live" status --porcelain)" ]]; then
       git -C "$live" add -A && git -C "$live" commit -qm "sync: $(hostname) $(date +%F)"
     fi
     if (( PUSH )); then
-      git -C "$live" pull --rebase -q origin "$br" && git -C "$live" push -q origin "HEAD:$br" \
-        || { warn "$live: pull/push failed — sort it out with git in $live"; return; }
+      safe_push "$live" "$br" || return
     fi
     git -C "$sub" fetch -q origin && git -C "$sub" checkout -q "$(git -C "$live" rev-parse HEAD)" 2>/dev/null \
       || warn "$sub: couldn't move to $live's commit"
@@ -141,8 +157,7 @@ sub_push() {  # $1 = submodule path in this repo, $2 = live config dir
     fi
     # push even if clean — an earlier --no-push run may have left commits behind
     if (( PUSH )); then
-      git -C "$sub" pull --rebase -q origin "$br" && git -C "$sub" push -q origin "HEAD:$br" \
-        || { warn "$sub: pull/push failed"; return; }
+      safe_push "$sub" "$br" || return
     fi
   fi
   ok "$sub"

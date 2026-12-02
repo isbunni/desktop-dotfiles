@@ -1,0 +1,4 @@
+clangd
+localtunnel
+openclaw
+prettier

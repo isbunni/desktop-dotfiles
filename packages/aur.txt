@@ -1,0 +1,5 @@
+brother-dcpl5500dn
+brscan4
+claude-desktop
+ocrmypdf
+onedriver
