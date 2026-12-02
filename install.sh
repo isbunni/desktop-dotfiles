@@ -26,6 +26,11 @@ hdr()  { echo -e "\n${W}${C}━━━ $* ━━━${N}\n"; }
 [[ $EUID -eq 0 ]] && die "Run this as your normal user, not root (it will ask for sudo when needed)."
 command -v pacman &>/dev/null || die "pacman not found — this is for EndeavourOS / Arch."
 
+if [[ "$USER" != brendenb ]]; then
+  echo -e "${Y}⚠${N}  Some configs (timers, i3 startup apps, scan scripts) point at /home/brendenb."
+  echo    "   Your username here is '$USER', so those will need editing afterwards."
+fi
+
 hdr "Breezy Dotfiles Installer"
 echo "  1. Install packages (pacman + AUR + npm)"
 echo "  2. Oh My Zsh + plugins, zsh as default shell"
@@ -180,6 +185,35 @@ if [[ -f packages/systemd-user.txt ]]; then
   done < packages/systemd-user.txt
 fi
 
+# ── System services ──────────────────────────────────────────
+hdr "System services"
+if [[ -f packages/systemd-system.txt ]]; then
+  while read -r u; do [[ -z "$u" ]] && continue
+    systemctl is-enabled "$u" &>/dev/null && continue
+    systemctl cat "$u" &>/dev/null || continue            # not installed on this PC
+    # don't fight a login screen the installer already set up
+    if [[ "$u" == lightdm.service || "$u" == sddm.service || "$u" == gdm.service ]] \
+       && [[ -e /etc/systemd/system/display-manager.service ]]; then continue; fi
+    sudo systemctl enable "$u" &>/dev/null && ok "enabled $u" || warn "couldn't enable $u"
+  done < packages/systemd-system.txt
+fi
+
+# Monitor brightness keys (ddcutil talks to the Dells over i2c)
+if command -v ddcutil &>/dev/null; then
+  echo i2c-dev | sudo tee /etc/modules-load.d/i2c-dev.conf >/dev/null
+  sudo modprobe i2c-dev 2>/dev/null
+  getent group i2c >/dev/null || sudo groupadd -r i2c
+  sudo usermod -aG i2c "$USER" && ok "ddcutil: i2c set up (brightness keys work after next login)"
+fi
+
+# Brother network scanner
+if command -v brsaneconfig4 &>/dev/null && [[ -s packages/brother-scanners.txt ]]; then
+  while read -r name model ip; do
+    sudo brsaneconfig4 -a name="$name" model="$model" ip="$ip" &>/dev/null \
+      && ok "scanner: $model at $ip" || warn "couldn't add scanner $model ($ip)"
+  done < packages/brother-scanners.txt
+fi
+
 # ── Finishing touches ────────────────────────────────────────
 hdr "Finishing up"
 xdg-user-dirs-update 2>/dev/null
@@ -196,8 +230,11 @@ cat <<MSG
 
   Still manual:
     • Log out and pick the i3 session at the login screen
-    • Monitors: i3 config has  xrandr --output DP-3 --left-of HDMI-1  — run
-      'xrandr' to see this PC's output names and edit ~/.config/i3/config
+    • Monitors: run 'xrandr' to see this PC's output names. If they aren't
+      DP-3 / HDMI-1, change them in ~/.config/i3/config and ~/.config/polybar/config.ini
+    • Printer: add the Brother in Settings → Printers (system-config-printer)
+    • Firefox: sign in to Firefox Sync for bookmarks/passwords
+    • Thunderbird: copy ~/.thunderbird from the old PC (has your mail accounts)
     • OneDrive: run  onedriver ~/OneDrive  once and sign in
     • OpenClaw: run  openclaw setup
     • GitHub login for pushing changes back:  gh auth login

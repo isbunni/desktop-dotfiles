@@ -115,6 +115,18 @@ if [[ -d "$UNITS" ]]; then
   ok "systemd --user units enabled: $(wc -l < packages/systemd-user.txt)"
 fi
 
+# system services (cups, bluetooth, tailscale, ...) — install.sh turns these back on
+if command -v systemctl &>/dev/null; then
+  systemctl list-unit-files --state=enabled --no-legend --type=service,timer,socket 2>/dev/null \
+    | awk '{print $1}' | grep -v '@' | sort -u > packages/systemd-system.txt
+  ok "system services enabled: $(wc -l < packages/systemd-system.txt)"
+fi
+# Brother network scanner (brscan4) — name / model / IP
+if command -v brsaneconfig4 &>/dev/null; then
+  brsaneconfig4 -q 2>/dev/null | sed -nE 's/^ *[0-9]+ +([^ ]+) +"([^"]+)" +I:([0-9.]+).*/\1 \2 \3/p' > packages/brother-scanners.txt
+  ok "Brother scanners: $(wc -l < packages/brother-scanners.txt)"
+fi
+
 # ── kitty + nvim live in their own repos ─────────────────────
 hdr "kitty + nvim"
 # pull --rebase then push; on any conflict, abort so the folder is left exactly as it was

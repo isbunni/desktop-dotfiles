@@ -47,3 +47,4 @@ each  config/autostart                .config/autostart
 # ── Copied, not linked ───────────────────────────────────────
 copy  config/systemd-user             .config/systemd/user
 copy  home/Pictures/wallpapers        Pictures/wallpapers
+copy  home/oh-my-zsh-custom/themes   .oh-my-zsh/custom/themes
