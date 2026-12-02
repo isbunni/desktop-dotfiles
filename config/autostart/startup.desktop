@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Shop Startup (OneDrive + PM Tracker)
+Exec=bash /home/brendenb/apps/startup.sh
+X-GNOME-Autostart-enabled=true
+Terminal=false

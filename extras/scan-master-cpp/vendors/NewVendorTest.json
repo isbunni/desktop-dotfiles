@@ -1,0 +1,9 @@
+{
+  "default_subtype": "Invoice",
+  "file_naming": {
+    "normal_template": "{vendor}_{invoice}.pdf",
+    "unknown_template": "{vendor}_UNKNOWN_{date}_{time}.pdf"
+  },
+  "keywords": [],
+  "name": "NewVendorTest"
+}

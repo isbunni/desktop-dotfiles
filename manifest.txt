@@ -1,0 +1,49 @@
+# ══════════════════════════════════════════════════════════════
+#  What this repo manages. Used by BOTH install.sh and sync.sh.
+#
+#  mode   repo path                  home path (relative to ~)
+#
+#  link = symlink the whole thing (edits on the PC land in the repo)
+#  each = make the folder, symlink each item inside it
+#  copy = plain copy (for things that shouldn't be symlinks)
+# ══════════════════════════════════════════════════════════════
+
+# ── Shell / X ────────────────────────────────────────────────
+link  home/.zshrc                     .zshrc
+link  home/.bashrc                    .bashrc
+link  home/.Xresources                .Xresources
+link  home/.gtkrc-2.0                 .gtkrc-2.0
+
+# ── Desktop (i3 + bar + launcher + notifications) ───────────
+link  config/i3                       .config/i3
+link  config/polybar                  .config/polybar
+link  config/rofi                     .config/rofi
+link  config/dunst                    .config/dunst
+link  config/picom                    .config/picom
+link  config/xsettingsd               .config/xsettingsd
+link  config/nwg-look                 .config/nwg-look
+link  config/gtk-3.0                  .config/gtk-3.0
+link  config/gtk-4.0                  .config/gtk-4.0
+link  config/fastfetch                .config/fastfetch
+link  config/Thunar                   .config/Thunar
+link  config/mimeapps.list            .config/mimeapps.list
+link  config/user-dirs.dirs           .config/user-dirs.dirs
+
+# ── Theme switcher (theme <name>) ────────────────────────────
+link  config/themes                   .config/themes
+link  config/starship-presets         .config/starship-presets
+link  config/starship.toml            .config/starship.toml
+link  config/.theme-state             .config/.theme-state
+
+# ── Terminal + editor (their own GitHub repos, as submodules) ─
+link  config/kitty                    .config/kitty
+link  config/nvim                     .config/nvim
+
+# ── Scripts ──────────────────────────────────────────────────
+each  config/scripts                  .config/scripts
+each  home/.local/bin                 .local/bin
+each  config/autostart                .config/autostart
+
+# ── Copied, not linked ───────────────────────────────────────
+copy  config/systemd-user             .config/systemd/user
+copy  home/Pictures/wallpapers        Pictures/wallpapers

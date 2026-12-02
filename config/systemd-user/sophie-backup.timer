@@ -1,0 +1,10 @@
+[Unit]
+Description=Sophie Nightly Backup Timer — runs daily at 02:00
+
+[Timer]
+OnCalendar=*-*-* 02:00:00
+Persistent=true
+RandomizedDelaySec=30m
+
+[Install]
+WantedBy=timers.target

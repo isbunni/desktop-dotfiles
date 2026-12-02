@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily Checklist Timer - 7:30 AM
+Requires=daily-checklist.service
+
+[Timer]
+OnCalendar=*-*-* 07:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,77 @@
+{
+  "context": {
+    "addresses": {
+      "201\n2530 St": "AutoZone",
+      "202\n 2530 St": "AutoZone",
+      "2530\nState St": "AutoZone",
+      "2530 State St": "AutoZone",
+      "4102\n\n2530 St": "AutoZone",
+      "4102\n 2530 St": "AutoZone",
+      "4102\n2530 St": "AutoZone",
+      "8678\n 2530 St": "AutoZone"
+    },
+    "domains": {
+      "autozone.com": "AutoZone",
+      "autozonepro.com": "AutoZone",
+      "one.com": "AutoZone",
+      "www.autozonepro.com": "AutoZone"
+    },
+    "phones": {
+      "503-315-9834": "AutoZone",
+      "503-371-1648": "AutoZone",
+      "866-208-3385": "AutoZone",
+      "866-853-6459": "AutoZone"
+    }
+  },
+  "default_subtype": "Invoice",
+  "file_naming": {
+    "normal_template": "{vendor}_{subtype}_{invoice}.pdf",
+    "unknown_template": "{vendor}_UNKNOWN_{date}_{time}.pdf"
+  },
+  "invoice_extraction": {
+    "patterns": [
+      "Invoice\\s+Number\\s*:\\s*(0\\d{10})",
+      "Invoice\\s+Number\\s+1?\\s*(0\\d{10})",
+      "Invoice\\s+Number\\s*[^0-9]*\\s*1?\\s*(0\\d{10})"
+    ],
+    "validation_regex": "^022[0-9]{8}$"
+  },
+  "keywords": [
+    {
+      "is_regex": false,
+      "pattern": "autozone",
+      "weight": 3
+    },
+    {
+      "is_regex": false,
+      "pattern": "autozonepro",
+      "weight": 3
+    },
+    {
+      "is_regex": false,
+      "pattern": "AutoZonePro.com",
+      "weight": 2
+    },
+    {
+      "is_regex": false,
+      "pattern": "Commercial Invoice",
+      "weight": 1
+    },
+    {
+      "is_regex": false,
+      "pattern": "Commercial Return",
+      "weight": 1
+    },
+    {
+      "is_regex": true,
+      "pattern": "\\b0222[0-9]\\b",
+      "weight": 2
+    },
+    {
+      "is_regex": true,
+      "pattern": "\\b0223[0-9]\\b",
+      "weight": 2
+    }
+  ],
+  "name": "AutoZone"
+}

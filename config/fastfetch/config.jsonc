@@ -7,9 +7,9 @@
 
   
 {
-    "$schema": "~/Pictures/icon/objection.png",
+    "$schema": "/home/Bunni/Pictures/icon/objection.png",
     "logo": {
-    	"source": "~/Pictures/icon/zer-twoborder-gruv-flipped.png",
+    	"source": "/home/Bunni/Pictures/icon/zer-twoborder-gruv-flipped.png",
     	"type": "kitty",
       	"height": 15,
       	"padding": {

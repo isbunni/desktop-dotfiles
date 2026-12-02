@@ -1,0 +1,13 @@
+[Unit]
+Description=OneDrive Client for Linux
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=notify
+ExecStart=/usr/bin/onedriver %h/OneDrive
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

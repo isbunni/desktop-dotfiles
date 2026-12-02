@@ -1,0 +1,21 @@
+#!/bin/bash
+# Adjust brightness on both Dell SE2719HRs via DDC/CI
+# Usage: brightness-adjust up|down
+
+DIRECTION="${1:-up}"
+STEP=10
+
+for DISP in 1 2; do
+    CURRENT=$(ddcutil getvcp 10 --display "$DISP" 2>/dev/null | grep -oP 'current value =\s*\K\d+')
+    if [ -z "$CURRENT" ]; then
+        continue
+    fi
+    if [ "$DIRECTION" = "up" ]; then
+        NEW=$((CURRENT + STEP))
+        [ "$NEW" -gt 100 ] && NEW=100
+    else
+        NEW=$((CURRENT - STEP))
+        [ "$NEW" -lt 0 ] && NEW=0
+    fi
+    ddcutil setvcp 10 "$NEW" --display "$DISP"
+done

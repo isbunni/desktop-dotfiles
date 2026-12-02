@@ -1,0 +1,36 @@
+# Catppuccin Mocha
+# Soothing, modern, pastel dark
+
+[kitty]
+cursor                  = "#f5e0dc"
+cursor_text_color       = "background"
+foreground              = "#cdd6f4"
+background              = "#1e1e2e"
+selection_foreground    = "#1e1e2e"
+selection_background    = "#cdd6f4"
+color0                  = "#181825"
+color8                  = "#585b70"
+color1                  = "#f38ba8"
+color9                  = "#f38ba8"
+color2                  = "#a6e3a1"
+color10                 = "#a6e3a1"
+color3                  = "#f9e2af"
+color11                 = "#f9e2af"
+color4                  = "#89b4fa"
+color12                 = "#89b4fa"
+color5                  = "#cba6f7"
+color13                 = "#cba6f7"
+color6                  = "#94e2d5"
+color14                 = "#94e2d5"
+color7                  = "#bac2de"
+color15                 = "#cdd6f4"
+url_color               = "#94e2d5"
+active_border_color     = "#89b4fa"
+inactive_border_color   = "#585b70"
+bell_border_color       = "#f9e2af"
+
+[starship]
+preset = "catppuccin-powerline"
+
+[nvim]
+colorscheme = "catppuccin"

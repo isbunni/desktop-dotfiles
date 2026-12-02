@@ -1,0 +1,36 @@
+# Tokyo Night
+# Deep blue, neon accents, cyberpunk vibe
+
+[kitty]
+cursor                  = "#c0caf5"
+cursor_text_color       = "background"
+foreground              = "#c0caf5"
+background              = "#1a1b26"
+selection_foreground    = "#1a1b26"
+selection_background    = "#c0caf5"
+color0                  = "#15161e"
+color8                  = "#414868"
+color1                  = "#f7768e"
+color9                  = "#f7768e"
+color2                  = "#9ece6a"
+color10                 = "#9ece6a"
+color3                  = "#e0af68"
+color11                 = "#e0af68"
+color4                  = "#7aa2f7"
+color12                 = "#7aa2f7"
+color5                  = "#bb9af7"
+color13                 = "#bb9af7"
+color6                  = "#7dcfff"
+color14                 = "#7dcfff"
+color7                  = "#a9b1d6"
+color15                 = "#c0caf5"
+url_color               = "#7dcfff"
+active_border_color     = "#7aa2f7"
+inactive_border_color   = "#414868"
+bell_border_color       = "#e0af68"
+
+[starship]
+preset = "tokyo-night"
+
+[nvim]
+colorscheme = "tokyonight"

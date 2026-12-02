@@ -6,7 +6,7 @@
 
 set -uo pipefail
 
-SAVE_DIR="$HOME/OneDrive/Desktop/SCANS 2026"
+SAVE_DIR="/home/brendenb/OneDrive/Desktop/SCANS 2026"
 DEVICE="brother4:net1;dev0"
 RESOLUTION=300
 

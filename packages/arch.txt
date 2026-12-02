@@ -9,7 +9,6 @@ i3lock
 i3status
 dex
 xss-lock
-nm-applet
 nwg-look
 polkit-gnome
 
@@ -17,7 +16,6 @@ polkit-gnome
 kitty
 zsh
 zsh-completions
-oh-my-zsh-git
 starship
 fastfetch
 neofetch
@@ -108,7 +106,7 @@ p7zip
 ripgrep
 fd
 bat
-exa
+eza
 fzf
 jq
 htop

@@ -1,0 +1,7 @@
+*.bak
+*.bak.*
+*.backup.*
+# systemd creates these when you enable units — install.sh re-enables from packages/systemd-user.txt
+config/systemd-user/*.wants/
+# scan-master-cpp binaries are built by install.sh from github.com/isbunni/scan-master-cpp
+config/scripts/scan-master-cpp/

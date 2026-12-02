@@ -37,7 +37,7 @@ exec --no-startup-id dex --autostart --environment i3
 
 # xss-lock grabs a logind suspend inhibit lock and will use i3lock to lock the
 # screen before suspend. Use loginctl lock-session to lock your screen.
-exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
+exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork -i /home/brendenb/Pictures/wallpapers/kanagawa-wave.jpg
 
 # NetworkManager is the most popular way to manage wireless networks on Linux,
 # and nm-applet is a desktop environment-independent system tray GUI for it.
@@ -179,11 +179,12 @@ bindsym $mod+Shift+e exec "i3-nagbar -t warning -m 'You pressed the exit shortcu
 ######################################
 #           (gruvbox-dark)
 
+# Kanagawa-inspired colors
 # class                 border  backgr. text    indicator child_border
-client.focused          #cc241d #cc241d #fbf1c7 #cc241d   #cc241d 
-client.focused_inactive #665c54 #665c54 #fbf1c7 #665c54   #665c54
-client.unfocused        #282828 #282828 #928374 #282828   #282828
-client.urgent           #cc241d #cc241d #ffffff #cc241d   #cc241d
+client.focused          #957fb8 #957fb8 #dcd7ba #957fb8   #957fb8
+client.focused_inactive #54546d #54546d #c8c093 #54546d   #54546d
+client.unfocused        #1f1f28 #1f1f28 #54546d #1f1f28   #1f1f28
+client.urgent           #c34043 #c34043 #ffffff #c34043   #c34043
 client.placeholder      #000000 #0c0c0c #ffffff #000000   #0c0c0c
 
 client.background       #ffffff
@@ -200,6 +201,11 @@ for_window [class="^.*"] border pixel 0
 # Adjust Brightness w/ brightnessctl
 bindsym XF86MonBrightnessUp exec --no-startup-id brightnessctl set +10%
 bindsym XF86MonBrightnessDown exec --no-startup-id brightnessctl set 10%-
+
+# Adjust monitor brightness (both Dells at once) via DDC/CI
+# PgDn = brighter, End = dimmer
+bindsym Next exec --no-startup-id ~/.local/bin/brightness-adjust up
+bindsym End exec --no-startup-id ~/.local/bin/brightness-adjust down
 
 ########         AND         #########
 
@@ -237,12 +243,6 @@ bindsym Mod4+v exec copyq toggle
 #         STARTUP APPLICATIONS       #
 ######################################
 
-# Start applications in specific workspaces
-# kitty in 1, firefox in 2, strawberry in 3
-exec --no-startup-id ~/.config/i3/startup.sh
-
-########         AND         #########
-
 # Picom startup, used for screen switch
 # smoothness
 exec_always --no-startup-id picom
@@ -254,7 +254,7 @@ exec_always --no-startup-id picom
 exec_always ~/.config/polybar/launch.sh &
 
 # Wallpaper Launch Using FEH
-exec_always feh --bg-fill ~/Pictures/wallpapers/redgalaxy.jpg ~/Pictures/wallpapers/redgalaxy.jpg ~/Pictures/wallpapers/redgalaxyrotated.jpg
+exec_always feh --bg-fill /home/brendenb/Pictures/wallpapers/kanagawa-wave.jpg
 
 exec --no-startup-id pulseaudio --start
 
@@ -264,9 +264,14 @@ exec --no-startup-id pulseaudio --start
 set $ws1 "1"
 set $ws2 "2"
 set $ws3 "3"
+set $ws4 "4"
+set $ws10 "10"
 
 workspace $ws1 output HDMI-1
 workspace $ws2 output DP-3
+workspace $ws3 output DP-3
+workspace $ws4 output DP-3
+workspace $ws10 output HDMI-1
 
 exec --no-startup-id xrandr --output DP-3 --left-of HDMI-1
 
@@ -286,28 +291,26 @@ exec --no-startup-id copyq
 workspace 1 output HDMI-1
 workspace 2 output DP-3
 workspace 3 output DP-3
-workspace 4 output DP-3
-workspace 5 output HDMI-1
+workspace 10 output HDMI-1
 
-# Workspace 1 — Firefox (restore session)
-exec --no-startup-id i3-msg "workspace 1; exec firefox"
+# Workspace 1 (HDMI-1): Firefox (restores session)
+exec --no-startup-id bash -c 'sleep 2; i3-msg "workspace 1; exec firefox" >/dev/null 2>&1'
 
-# Workspace 2 — Thunderbird
-exec --no-startup-id i3-msg "workspace 2; exec thunderbird"
+# Workspace 2 (DP-3): LibreOffice Calc (Vendor List + Master_ERT) + Telegram + Calculator
+exec --no-startup-id bash -c '\
+  i3-msg "workspace 2; exec libreoffice --calc \"/home/brendenb/OneDrive/Vendor List.xlsx\"" >/dev/null 2>&1; sleep 1; \
+  i3-msg "workspace 2; exec libreoffice --calc \"/home/brendenb/OneDrive/Master_ERT LLV.FFV.xlsx\"" >/dev/null 2>&1; sleep 1; \
+  i3-msg "workspace 2; exec telegram-desktop" >/dev/null 2>&1; sleep 0.5; \
+  i3-msg "workspace 2; exec gnome-calculator" >/dev/null 2>&1'
 
-# Workspace 3 — LibreOffice Calc with shop spreadsheets
-# Files live in OneDrive root, not Desktop
-exec --no-startup-id bash -c 'FILES=(); [ -f "$HOME/OneDrive/Vendor List.xlsx" ] && FILES+=("$HOME/OneDrive/Vendor List.xlsx"); [ -f "$HOME/OneDrive/Master_ERT LLV.FFV.xlsx" ] && FILES+=("$HOME/OneDrive/Master_ERT LLV.FFV.xlsx"); i3-msg "workspace 3; exec libreoffice --calc ${FILES[@]}"'
+# Workspace 3 (DP-3): Thunar (OneDrive)
+exec --no-startup-id i3-msg "workspace 3; exec thunar ~/OneDrive"
 
-# Workspace 4 — Thunar (SCANS folder) + Calculator
-exec --no-startup-id i3-msg "workspace 4; exec thunar $HOME/OneDrive/Desktop/SCANS\ 2026/"
-exec --no-startup-id i3-msg "workspace 4; exec gnome-calculator"
+# Workspace 10 (HDMI-1): Kitty terminals
+exec --no-startup-id bash -c '\
+  i3-msg "workspace 10; exec kitty" >/dev/null 2>&1; sleep 0.5; \
+  i3-msg "workspace 10; exec kitty" >/dev/null 2>&1'
 
-# Workspace 5 — Telegram Desktop
-exec --no-startup-id i3-msg "workspace 5; exec Telegram"
 
-# Workspace 10 — Sophie startup terminal (stays open, shows live log)
-exec --no-startup-id i3-msg "workspace 10; exec kitty --title 'Sophie — Startup Brief' -e $HOME/.openclaw/workspace/scripts/startup-brief.sh"
 
-# Keybinding: Mod+; → Telegram on workspace 5
-bindsym $mod+semicolon workspace number $ws5; exec Telegram
+

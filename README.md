@@ -27,7 +27,7 @@ A complete EndeavorOS / Arch + i3 desktop environment — reproducible from scra
 ## One-Line Install
 
 ```bash
-git clone https://github.com/isbunni/breezy-dotfiles.git ~/breezy-dotfiles && cd ~/breezy-dotfiles && ./install.sh
+git clone --recurse-submodules https://github.com/isbunni/desktop-dotfiles.git ~/breezy-dotfiles && cd ~/breezy-dotfiles && ./install.sh
 ```
 
 That's it. The installer handles everything:
@@ -39,6 +39,26 @@ That's it. The installer handles everything:
 6. Bootstraps Neovim plugins
 7. Sets up user directories
 8. Applies your theme
+
+## Keeping It In Sync
+
+Changed something? From whichever PC has the setup you want to keep:
+
+```bash
+~/breezy-dotfiles/sync.sh
+```
+
+It snapshots everything in `manifest.txt`, refreshes the package lists
+(`packages/pacman.txt`, `packages/aur.txt`, `packages/npm.txt`), records which
+systemd timers are on, pushes kitty/nvim changes to their own repos, checks
+for anything that looks like a password or API key (this repo is public), then
+commits and pushes. On a PC set up with `install.sh` the configs are symlinks
+into this repo, so edits are already here — `sync.sh` just commits them.
+
+To track a new config, add a line to `manifest.txt` and run `sync.sh`.
+
+Secrets (API keys, tokens) go in `~/.zshrc.local`, which is not synced.
+Add `[[ -f ~/.zshrc.local ]] && source ~/.zshrc.local` to `.zshrc`.
 
 ## Manual Install
 

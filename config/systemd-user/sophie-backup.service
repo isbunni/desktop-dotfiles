@@ -1,0 +1,8 @@
+[Unit]
+Description=Sophie Nightly Backup — push everything to GitHub
+
+[Service]
+Type=oneshot
+ExecStart=%h/.openclaw/workspace/scripts/backup.sh
+StandardOutput=journal
+StandardError=journal

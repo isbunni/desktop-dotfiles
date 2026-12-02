@@ -1,0 +1,10 @@
+[Unit]
+Description=Generate McFarlands Daily Checklist
+After=network.target
+
+[Service]
+Type=oneshot
+User=brendenb
+ExecStart=/home/brendenb/Obsidian/McFarlands/generate-daily-checklist.sh
+StandardOutput=journal
+StandardError=journal

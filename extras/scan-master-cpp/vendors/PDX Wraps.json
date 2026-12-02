@@ -1,0 +1,59 @@
+{
+  "context": {
+    "addresses": {
+      "9595 SW TualatinSherwood Rd": "PDX Wraps"
+    },
+    "domains": {
+      "pdxwraps.com": "PDX Wraps",
+      "www.pdxwraps.com": "PDX Wraps"
+    },
+    "phones": {
+      "503-625-5037": "PDX Wraps"
+    }
+  },
+  "default_subtype": "Invoice",
+  "file_naming": {
+    "normal_template": "{vendor}_{invoice}.pdf",
+    "unknown_template": "{vendor}_UNKNOWN_{date}_{time}.pdf"
+  },
+  "invoice_extraction": {
+    "patterns": [
+      "INVOICE\\s*#\\s*([0-9]{2}-[0-9]{4})",
+      "INVOICE\\s*#\\s*([0-9]{2,}-[0-9]{4,})"
+    ],
+    "validation_regex": "^[0-9]{2}-[0-9]{4}$"
+  },
+  "keywords": [
+    {
+      "is_regex": false,
+      "pattern": "PDX Wraps",
+      "weight": 3
+    },
+    {
+      "is_regex": false,
+      "pattern": "pdxwraps.com",
+      "weight": 3
+    },
+    {
+      "is_regex": false,
+      "pattern": "accounting@pdxwraps.com",
+      "weight": 2
+    },
+    {
+      "is_regex": false,
+      "pattern": "503-625-5037",
+      "weight": 2
+    },
+    {
+      "is_regex": false,
+      "pattern": "TUALATIN SHERWOOD RD",
+      "weight": 1
+    },
+    {
+      "is_regex": false,
+      "pattern": "SHERWOOD, OR 97140",
+      "weight": 1
+    }
+  ],
+  "name": "PDX Wraps"
+}
